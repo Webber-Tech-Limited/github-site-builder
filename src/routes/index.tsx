@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import hero from "@/assets/hero.jpg";
 import svc from "@/assets/services.jpg";
 import { SiteLayout, ContactSection, meta, services } from "@/components/site";
@@ -37,6 +37,7 @@ function Index() {
           </div>
         </div>
       </section>
+      <ContactSection />
     </SiteLayout>
   );
 }
