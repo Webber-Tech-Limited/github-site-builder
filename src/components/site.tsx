@@ -3,15 +3,13 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 
 const nav = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/services", label: "Services" },
-  { to: "/pricing", label: "Pricing" },
-  { to: "/styles", label: "Style Studio" },
-  { to: "/", label: "Contact", hash: "contact" },
+  { to: "/", hash: "home", label: "Home" },
+  { to: "/", hash: "about", label: "About" },
+  { to: "/", hash: "services", label: "Services" },
+  { to: "/", hash: "pricing", label: "Pricing" },
+  { to: "/", hash: "styles", label: "Style Studio" },
+  { to: "/", hash: "contact", label: "Contact" },
 ] as const;
-
-type NavLink = (typeof nav)[number];
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
