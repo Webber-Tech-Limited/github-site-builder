@@ -18,7 +18,7 @@ function Index() {
           <p className="text-xs uppercase tracking-[0.3em] text-accent">Beauty & Spa</p>
           <h1 className="mt-4 max-w-xl text-6xl md:text-7xl">Bloom into your most radiant self.</h1>
           <div className="mt-8 flex gap-3">
-            <Link to="/contact" className="rounded-full bg-primary px-6 py-3 text-primary-foreground">Book a visit</Link>
+            <a href="#contact" className="rounded-full bg-primary px-6 py-3 text-primary-foreground">Book a visit</a>
             <Link to="/styles" className="rounded-full border border-background px-6 py-3">Try a hairstyle</Link>
           </div>
         </div>
