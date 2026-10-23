@@ -21,7 +21,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <Link to="/" className="font-display text-2xl text-primary">Pearl Petals</Link>
           <nav className="flex flex-wrap gap-5 text-sm">
             {nav.map((n) => (
-              <Link key={n.label} to={n.to} hash={"hash" in n ? n.hash : undefined} activeOptions={{ exact: true }} className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>
+              <Link
+                key={n.label}
+                to={n.to}
+                hash={"hash" in n ? n.hash : undefined}
+                activeOptions={{ exact: true, includeHash: true }}
+                className="text-muted-foreground hover:text-primary"
+                activeProps={n.label === "Contact" ? undefined : { className: "text-primary font-semibold" }}
+              >
                 {n.label}
               </Link>
             ))}
