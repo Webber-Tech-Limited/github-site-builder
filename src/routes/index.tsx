@@ -1,7 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import hero from "@/assets/hero.jpg";
 import svc from "@/assets/services.jpg";
-import { SiteLayout, meta, services } from "@/components/site";
+import { SiteLayout, ContactSection, meta, services } from "@/components/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: meta("Pearl Petals Beauty & Spa — Hair, Nails, Spa & Wigs", "Book hair, nails, spa treatments and wigs at Pearl Petals Beauty & Spa.") }),
