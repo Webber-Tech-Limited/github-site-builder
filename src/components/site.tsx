@@ -24,7 +24,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <Link
                 key={n.label}
                 to={n.to}
-                hash={"hash" in n ? n.hash : undefined}
+                {...("hash" in n ? { hash: n.hash } : {})}
                 activeOptions={{ exact: true, includeHash: true }}
                 className="text-muted-foreground hover:text-primary"
                 activeProps={n.label === "Contact" ? undefined : { className: "text-primary font-semibold" }}
