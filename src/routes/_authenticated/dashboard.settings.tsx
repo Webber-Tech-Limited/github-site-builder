@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Panel } from "@/components/dash";
 
-export const Route = createFileRoute("/dashboard/settings")({
+export const Route = createFileRoute("/_authenticated/dashboard/settings")({
   component: () => (
     <Panel title="Settings">
       <div className="max-w-lg space-y-4">

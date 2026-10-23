@@ -3,7 +3,7 @@ import { Panel } from "@/components/dash";
 
 const stats = [["Bookings this week", "42"], ["Revenue this week", "KES 118,500"], ["New clients", "11"], ["Top service", "Knotless braids"]];
 
-export const Route = createFileRoute("/dashboard/reports")({
+export const Route = createFileRoute("/_authenticated/dashboard/reports")({
   component: () => (
     <Panel title="Reports">
       <div className="grid gap-6 md:grid-cols-4">

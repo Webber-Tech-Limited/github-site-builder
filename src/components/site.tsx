@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
+import type React from "react";
 import type { ReactNode } from "react";
 
 const nav = [
@@ -75,7 +76,25 @@ export const meta = (title: string, description: string) => [
 
 export function ContactSection() {
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const field = "w-full rounded-xl border border-input bg-card px-4 py-3";
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    setBusy(true); setError("");
+    const { supabase } = await import("@/integrations/supabase/client");
+    const { error } = await supabase.from("bookings").insert({
+      name: String(f.get("name")).trim(),
+      phone: String(f.get("phone")).trim(),
+      service: String(f.get("service")),
+      preferred_at: new Date(String(f.get("when"))).toISOString(),
+      notes: String(f.get("notes") || "").trim() || null,
+    });
+    setBusy(false);
+    if (error) setError("Sorry, we couldn't send your request. Please try again or call us.");
+    else setSent(true);
+  }
   return (
     <section id="contact" className="scroll-mt-20">
       <div className="mx-auto max-w-6xl px-6">
@@ -86,13 +105,14 @@ export function ContactSection() {
         {sent ? (
           <p className="rounded-2xl bg-secondary p-8 text-lg">Thank you! We'll be in touch shortly to confirm.</p>
         ) : (
-          <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="space-y-4">
-            <input required placeholder="Your name" className={field} />
-            <input required type="tel" placeholder="Phone number" className={field} />
-            <select className={field}>{services.flatMap((s) => s.items.map(([n]) => <option key={n}>{s.cat} — {n}</option>))}</select>
-            <input type="datetime-local" required className={field} />
-            <textarea placeholder="Notes" className={field} rows={3} />
-            <button className="rounded-full bg-primary px-6 py-3 text-primary-foreground">Request booking</button>
+          <form onSubmit={submit} className="space-y-4">
+            <input name="name" required maxLength={120} placeholder="Your name" className={field} />
+            <input name="phone" required maxLength={40} type="tel" placeholder="Phone number" className={field} />
+            <select name="service" className={field}>{services.flatMap((s) => s.items.map(([n]) => <option key={n}>{s.cat} — {n}</option>))}</select>
+            <input name="when" type="datetime-local" required className={field} />
+            <textarea name="notes" maxLength={2000} placeholder="Notes" className={field} rows={3} />
+            {error && <p className="text-sm text-destructive">{error}</p>}
+            <button disabled={busy} className="rounded-full bg-primary px-6 py-3 text-primary-foreground disabled:opacity-60">{busy ? "Sending…" : "Request booking"}</button>
           </form>
         )}
         <div className="space-y-3 text-muted-foreground">

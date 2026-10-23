@@ -9,7 +9,7 @@ const items = [
   ["/dashboard/settings", "Settings"],
 ] as const;
 
-export const Route = createFileRoute("/dashboard")({
+export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: meta("Dashboard — Pearl Petals", "Manage bookings, staff, schedules and reports.") }),
   component: () => (
     <div className="flex min-h-screen bg-background">
