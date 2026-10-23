@@ -1,0 +1,66 @@
+import { Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+
+const nav = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/services", label: "Services" },
+  { to: "/pricing", label: "Pricing" },
+  { to: "/styles", label: "Style Studio" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+export function SiteLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="min-h-screen bg-background">
+      <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
+          <Link to="/" className="font-display text-2xl text-primary">Pearl Petals</Link>
+          <nav className="flex flex-wrap gap-5 text-sm">
+            {nav.map((n) => (
+              <Link key={n.to} to={n.to} activeOptions={{ exact: true }} className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+          <Link to="/dashboard" className="rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground">Dashboard</Link>
+        </div>
+      </header>
+      <main>{children}</main>
+      <footer className="mt-24 border-t border-border bg-muted">
+        <div className="mx-auto max-w-6xl px-6 py-10 text-sm text-muted-foreground">
+          <p className="font-display text-xl text-foreground">Pearl Petals Beauty & Spa</p>
+          <p className="mt-2">Hair · Nails · Spa · Wigs — Nairobi</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export function PageHeader({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
+  return (
+    <section className="bg-pearl">
+      <div className="mx-auto max-w-6xl px-6 py-20">
+        <p className="text-xs uppercase tracking-[0.3em] text-primary">{eyebrow}</p>
+        <h1 className="mt-3 text-5xl md:text-6xl text-foreground">{title}</h1>
+        {text && <p className="mt-4 max-w-xl text-muted-foreground">{text}</p>}
+      </div>
+    </section>
+  );
+}
+
+export const services = [
+  { cat: "Hair", items: [["Wash & blow-dry", 1500], ["Knotless braids", 4500], ["Silk press", 3000], ["Locs retwist", 2500]] },
+  { cat: "Nails", items: [["Gel manicure", 1200], ["Acrylic full set", 2500], ["Pedicure", 1500], ["Nail art (per set)", 800]] },
+  { cat: "Spa", items: [["Swedish massage (60 min)", 4000], ["Facial", 3500], ["Body scrub", 3000], ["Waxing", 1000]] },
+  { cat: "Wigs", items: [["Wig install", 2500], ["Custom unit", 15000], ["Wig revamp", 2000], ["Frontal styling", 1800]] },
+] as const;
+
+export const meta = (title: string, description: string) => [
+  { title },
+  { name: "description", content: description },
+  { property: "og:title", content: title },
+  { property: "og:description", content: description },
+  { property: "og:type", content: "website" },
+  { name: "twitter:card", content: "summary_large_image" },
+];
