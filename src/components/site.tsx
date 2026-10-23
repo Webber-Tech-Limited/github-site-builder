@@ -8,8 +8,10 @@ const nav = [
   { to: "/services", label: "Services" },
   { to: "/pricing", label: "Pricing" },
   { to: "/styles", label: "Style Studio" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", label: "Contact", hash: "contact" },
 ] as const;
+
+type NavLink = (typeof nav)[number];
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
