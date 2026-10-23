@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Panel, bookings, staff } from "@/components/dash";
 
-export const Route = createFileRoute("/dashboard/schedules")({
+export const Route = createFileRoute("/_authenticated/dashboard/schedules")({
   component: () => (
     <Panel title="Schedules">
       <div className="grid gap-6 md:grid-cols-3">
