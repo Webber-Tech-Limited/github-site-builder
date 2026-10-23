@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useState } from "react";
 import type { ReactNode } from "react";
 
 const nav = [
@@ -7,8 +8,10 @@ const nav = [
   { to: "/services", label: "Services" },
   { to: "/pricing", label: "Pricing" },
   { to: "/styles", label: "Style Studio" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", label: "Contact", hash: "contact" },
 ] as const;
+
+type NavLink = (typeof nav)[number];
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
@@ -18,7 +21,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <Link to="/" className="font-display text-2xl text-primary">Pearl Petals</Link>
           <nav className="flex flex-wrap gap-5 text-sm">
             {nav.map((n) => (
-              <Link key={n.to} to={n.to} activeOptions={{ exact: true }} className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary font-semibold" }}>
+              <Link
+                key={n.label}
+                to={n.to}
+                {...("hash" in n ? { hash: n.hash } : {})}
+                {...(n.label === "Contact" ? {} : { activeProps: { className: "text-primary font-semibold" } })}
+                activeOptions={{ exact: true, includeHash: true }}
+                className="text-muted-foreground hover:text-primary"
+              >
                 {n.label}
               </Link>
             ))}
@@ -64,3 +74,35 @@ export const meta = (title: string, description: string) => [
   { property: "og:type", content: "website" },
   { name: "twitter:card", content: "summary_large_image" },
 ];
+
+export function ContactSection() {
+  const [sent, setSent] = useState(false);
+  const field = "w-full rounded-xl border border-input bg-card px-4 py-3";
+  return (
+    <section id="contact" className="scroll-mt-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <p className="text-xs uppercase tracking-[0.3em] text-primary">Contact</p>
+        <h2 className="mt-2 text-4xl">Book your visit</h2>
+      </div>
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-10 md:grid-cols-2">
+        {sent ? (
+          <p className="rounded-2xl bg-secondary p-8 text-lg">Thank you! We'll be in touch shortly to confirm.</p>
+        ) : (
+          <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="space-y-4">
+            <input required placeholder="Your name" className={field} />
+            <input required type="tel" placeholder="Phone number" className={field} />
+            <select className={field}>{services.flatMap((s) => s.items.map(([n]) => <option key={n}>{s.cat} — {n}</option>))}</select>
+            <input type="datetime-local" required className={field} />
+            <textarea placeholder="Notes" className={field} rows={3} />
+            <button className="rounded-full bg-primary px-6 py-3 text-primary-foreground">Request booking</button>
+          </form>
+        )}
+        <div className="space-y-3 text-muted-foreground">
+          <p><span className="text-foreground font-semibold">Location:</span> Nairobi, Kenya</p>
+          <p><span className="text-foreground font-semibold">Phone:</span> +254 700 000 000</p>
+          <p><span className="text-foreground font-semibold">Hours:</span> Mon–Sat 8am–8pm, Sun 10am–6pm</p>
+        </div>
+      </div>
+    </section>
+  );
+}
