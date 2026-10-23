@@ -3,15 +3,13 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 
 const nav = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/services", label: "Services" },
-  { to: "/pricing", label: "Pricing" },
-  { to: "/styles", label: "Style Studio" },
-  { to: "/", label: "Contact", hash: "contact" },
+  { to: "/", hash: "home", label: "Home" },
+  { to: "/", hash: "about", label: "About" },
+  { to: "/", hash: "services", label: "Services" },
+  { to: "/", hash: "pricing", label: "Pricing" },
+  { to: "/", hash: "styles", label: "Style Studio" },
+  { to: "/", hash: "contact", label: "Contact" },
 ] as const;
-
-type NavLink = (typeof nav)[number];
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
@@ -24,10 +22,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <Link
                 key={n.label}
                 to={n.to}
-                {...("hash" in n ? { hash: n.hash } : {})}
-                {...(n.label === "Contact" ? {} : { activeProps: { className: "text-primary font-semibold" } })}
+                hash={n.hash}
                 activeOptions={{ exact: true, includeHash: true }}
                 className="text-muted-foreground hover:text-primary"
+                activeProps={{ className: "text-primary font-semibold" }}
               >
                 {n.label}
               </Link>
